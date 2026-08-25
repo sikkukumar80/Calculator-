@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   maximum-scale=1.0,
+                   user-scalable=no">
+
+    <title>My Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =====================================================
+     MAIN CALCULATOR
+===================================================== -->
+
+<div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <button class="menu-btn" id="menuBtn">☰</button>
+
+        <h1>My Calculator</h1>
+
+        <button class="theme-btn" id="themeBtn">☀️</button>
+
+    </header>
+
+
+    <!-- CALCULATOR DISPLAY -->
+    <section class="calculator">
+
+        <div class="display-box">
+
+            <div id="previousDisplay"></div>
+
+            <div id="display">0</div>
+
+        </div>
+
+
+        <!-- BASIC BUTTONS -->
+        <div class="basic-buttons">
+
+            <!-- Row 1 -->
+            <button class="btn red"
+                    data-action="clear">
+                AC
+            </button>
+
+            <button class="btn"
+                    data-action="delete">
+                DEL
+            </button>
+
+            <button class="btn"
+                    data-action="percent">
+                %
+            </button>
+
+            <button class="btn operator"
+                    data-value="/">
+                ÷
+            </button>
+
+
+            <!-- Row 2 -->
+            <button class="btn"
+                    data-value="7">
+                7
+            </button>
+
+            <button class="btn"
+                    data-value="8">
+                8
+            </button>
+
+            <button class="btn"
+                    data-value="9">
+                9
+            </button>
+
+            <button class="btn operator"
+                    data-value="*">
+                ×
+            </button>
+
+
+            <!-- Row 3 -->
+            <button class="btn"
+                    data-value="4">
+                4
+            </button>
+
+            <button class="btn"
+                    data-value="5">
+                5
+            </button>
+
+            <button class="btn"
+                    data-value="6">
+                6
+            </button>
+
+            <button class="btn operator"
+                    data-value="-">
+                −
+            </button>
+
+
+            <!-- Row 4 -->
+            <button class="btn"
+                    data-value="1">
+                1
+            </button>
+
+            <button class="btn"
+                    data-value="2">
+                2
+            </button>
+
+            <button class="btn"
+                    data-value="3">
+                3
+            </button>
+
+            <button class="btn operator"
+                    data-value="+">
+                +
+            </button>
+
+
+            <!-- Row 5 -->
+            <button class="btn zero"
+                    data-value="0">
+                0
+            </button>
+
+            <button class="btn"
+                    data-value=".">
+                .
+            </button>
+
+            <button class="btn equal"
+                    data-action="calculate">
+                =
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         HISTORY
+    ================================================== -->
+
+    <section class="history">
+
+        <div class="history-header">
+
+            <h2>📜 History</h2>
+
+            <button id="clearHistory">
+                🗑️ Clear
+            </button>
+
+        </div>
+
+        <div id="historyList">
+
+            <p class="empty-history">
+                No calculation yet
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+<!-- =====================================================
+     SCIENTIFIC CALCULATOR
+===================================================== -->
+
+<div id="scientificScreen"
+     class="scientific-screen">
+
+
+    <!-- SCIENTIFIC HEADER -->
+
+    <header class="scientific-header">
+
+        <button id="backScientific"
+                class="back-btn">
+            ←
+        </button>
+
+        <h2>Scientific Calculator</h2>
+
+        <button class="scientific-menu">
+            ⋮
+        </button>
+
+    </header>
+
+
+    <!-- SCIENTIFIC DISPLAY -->
+
+    <div class="scientific-display">
+
+        <div id="scientificExpression"
+             class="scientific-expression">
+        </div>
+
+        <div id="scientificResult"
+             class="scientific-result">
+            0
+        </div>
+
+    </div>
+
+
+    <!-- SCIENTIFIC BUTTONS -->
+
+    <div class="scientific-buttons">
+
+
+        <!-- Row 1 -->
+
+        <button data-scientific="history">
+            ↶
+        </button>
+
+        <button data-scientific="calculator">
+            ▣
+        </button>
+
+        <button data-scientific="exchange">
+            ⇄
+        </button>
+
+
+        <!-- Row 2 -->
+
+        <button data-scientific="memory-clear">
+            mc
+        </button>
+
+        <button data-scientific="memory-plus">
+            m+
+        </button>
+
+        <button data-scientific="memory-minus">
+            m−
+        </button>
+
+        <button data-scientific="memory-recall">
+            mr
+        </button>
+
+
+        <!-- Row 3 -->
+
+        <button data-scientific="second">
+            2nd
+        </button>
+
+        <button data-scientific="left">
+            (
+        </button>
+
+        <button data-scientific="right">
+            )
+        </button>
+
+        <button data-scientific="power10">
+            10ˣ
+        </button>
+
+
+        <!-- Row 4 -->
+
+        <button data-scientific="reciprocal">
+            ¹⁄ₓ
+        </button>
+
+        <button data-scientific="square">
+            x²
+        </button>
+
+        <button data-scientific="cube">
+            x³
+        </button>
+
+        <button data-scientific="power">
+            xʸ
+        </button>
+
+
+        <!-- Row 5 -->
+
+        <button data-scientific="factorial">
+            x!
+        </button>
+
+        <button data-scientific="sqrt">
+            √
+        </button>
+
+        <button data-scientific="root">
+            ʸ√x
+        </button>
+
+        <button data-scientific="log">
+            lg
+        </button>
+
+
+        <!-- Row 6 -->
+
+        <button data-scientific="sin">
+            sin
+        </button>
+
+        <button data-scientific="cos">
+            cos
+        </button>
+
+        <button data-scientific="tan">
+            tan
+        </button>
+
+        <button data-scientific="ln">
+            ln
+        </button>
+
+
+        <!-- Row 7 -->
+
+        <button data-scientific="sinh">
+            sinh
+        </button>
+
+        <button data-scientific="cosh">
+            cosh
+        </button>
+
+        <button data-scientific="tanh">
+            tanh
+        </button>
+
+        <button data-scientific="exp">
+            eˣ
+        </button>
+
+
+        <!-- Row 8 -->
+
+        <button data-scientific="rad">
+            Rad
+        </button>
+
+        <button data-scientific="pi">
+            π
+        </button>
+
+        <button data-scientific="ee">
+            EE
+        </button>
+
+        <button data-scientific="random">
+            Rand
+        </button>
+
+
+        <!-- Row 9 -->
+
+        <button data-scientific="clear"
+                class="scientific-red">
+            AC
+        </button>
+
+        <button data-scientific="delete">
+            ⌫
+        </button>
+
+        <button data-scientific="sign">
+            +/−
+        </button>
+
+        <button data-scientific="divide"
+                class="scientific-green">
+            ÷
+        </button>
+
+
+        <!-- Row 10 -->
+
+        <button data-scientific="number"
+                data-value="7">
+            7
+        </button>
+
+        <button data-scientific="number"
+                data-value="8">
+            8
+        </button>
+
+        <button data-scientific="number"
+                data-value="9">
+            9
+        </button>
+
+        <button data-scientific="multiply"
+                class="scientific-green">
+            ×
+        </button>
+
+
+        <!-- Row 11 -->
+
+        <button data-scientific="number"
+                data-value="4">
+            4
+        </button>
+
+        <button data-scientific="number"
+                data-value="5">
+            5
+        </button>
+
+        <button data-scientific="number"
+                data-value="6">
+            6
+        </button>
+
+        <button data-scientific="subtract"
+                class="scientific-green">
+            −
+        </button>
+
+
+        <!-- Row 12 -->
+
+        <button data-scientific="number"
+                data-value="1">
+            1
+        </button>
+
+        <button data-scientific="number"
+                data-value="2">
+            2
+        </button>
+
+        <button data-scientific="number"
+                data-value="3">
+            3
+        </button>
+
+        <button data-scientific="add"
+                class="scientific-green">
+            +
+        </button>
+
+
+        <!-- Row 13 -->
+
+        <button data-scientific="percent">
+            %
+        </button>
+
+        <button data-scientific="number"
+                data-value="0">
+            0
+        </button>
+
+        <button data-scientific="decimal">
+            .
+        </button>
+
+        <button data-scientific="equals"
+                class="scientific-equal">
+            =
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
